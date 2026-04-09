@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPressing Yaoundé</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1a3fa8;
+  --blue-mid: #2563eb;
+  --blue-light: #dbeafe;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --gold: #f59e0b;
+  --gold-light: #fef3c7;
+  --green: #16a34a;
+  --wa: #25d366;
+  --dark: #0f172a;
+  --mid: #334155;
+  --gray: #64748b;
+  --light: #f1f5f9;
+  --white: #ffffff;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 4px 24px rgba(15,23,42,0.10);
+  --shadow-lg: 0 12px 40px rgba(15,23,42,0.16);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden;}
+
+/* ─── LANG TOGGLE ─── */
+.lang-bar {
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:flex-end;align-items:center;
+  gap:.5rem;padding:.45rem 5vw;
+  background:var(--dark);
+}
+.lang-btn {
+  background:none;border:1.5px solid rgba(255,255,255,0.25);
+  color:rgba(255,255,255,0.7);font-size:.78rem;font-weight:600;
+  padding:.28rem .8rem;border-radius:50px;cursor:pointer;
+  font-family:'Outfit',sans-serif;transition:all .2s;
+}
+.lang-btn.active{background:var(--blue);border-color:var(--blue);color:white;}
+.lang-btn:hover:not(.active){border-color:white;color:white;}
+
+/* ─── NAV ─── */
+nav {
+  position:fixed;top:34px;left:0;right:0;z-index:150;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.75rem 5vw;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(26,63,168,0.10);
+  box-shadow:0 2px 20px rgba(26,63,168,0.07);
+}
+.nav-logo img{height:52px;object-fit:contain;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{text-decoration:none;font-size:.88rem;font-weight:600;color:var(--mid);transition:color .2s;letter-spacing:.01em;}
+.nav-links a:hover{color:var(--blue);}
+.nav-cta {
+  background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+  color:white;border:none;padding:.6rem 1.4rem;
+  border-radius:50px;font-size:.88rem;font-weight:700;
+  cursor:pointer;text-decoration:none;
+  box-shadow:0 4px 16px rgba(26,63,168,0.3);
+  transition:transform .2s,box-shadow .2s;white-space:nowrap;
+  font-family:'Outfit',sans-serif;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,63,168,0.4);}
+.hamburger{display:none;font-size:1.4rem;cursor:pointer;background:none;border:none;color:var(--dark);}
+
+/* ─── HERO ─── */
+#accueil {
+  min-height:100vh;
+  padding:8.5rem 5vw 5rem;
+  background:linear-gradient(150deg,#eef3ff 0%,#f0f9ff 40%,#fef9ec 100%);
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:3rem;align-items:center;
+  position:relative;overflow:hidden;
+}
+#accueil::before{
+  content:'';position:absolute;top:-120px;right:-120px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,63,168,0.09) 0%,transparent 70%);
+}
+#accueil::after{
+  content:'';position:absolute;bottom:-80px;left:5%;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(220,38,38,0.07) 0%,transparent 70%);
+}
+.hero-text{position:relative;z-index:1;}
+.hero-badge {
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:white;border:1.5px solid rgba(26,63,168,0.2);
+  color:var(--blue);font-size:.78rem;font-weight:700;
+  padding:.38rem 1rem;border-radius:50px;margin-bottom:1.4rem;
+  box-shadow:0 2px 12px rgba(26,63,168,0.1);letter-spacing:.03em;
+}
+.hero-badge .dot{width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1.hero-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,4.5vw,3.5rem);
+  font-weight:900;line-height:1.1;color:var(--dark);margin-bottom:1.2rem;
+}
+h1.hero-title .blue{color:var(--blue);}
+h1.hero-title .red{color:var(--red);}
+.hero-sub{font-size:1rem;color:var(--gray);line-height:1.7;max-width:460px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary {
+  background:linear-gradient(135deg,var(--blue),#2563eb);
+  color:white;text-decoration:none;padding:.85rem 2rem;
+  border-radius:50px;font-weight:700;font-size:.92rem;
+  box-shadow:0 6px 20px rgba(26,63,168,0.35);
+  transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(26,63,168,0.45);}
+.btn-wa {
+  background:var(--wa);color:white;text-decoration:none;
+  padding:.85rem 2rem;border-radius:50px;font-weight:700;font-size:.92rem;
+  box-shadow:0 6px 20px rgba(37,211,102,0.35);
+  transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,211,102,0.45);}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;}
+.stat .num{
+  font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;
+  color:var(--blue);
+}
+.stat .red-num{color:var(--red);}
+.stat .label{font-size:.75rem;color:var(--gray);font-weight:500;margin-top:.1rem;}
+
+/* hero image panel */
+.hero-visual{position:relative;z-index:1;}
+.hero-img-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  grid-template-rows:220px 180px;gap:12px;
+}
+.h-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);position:relative;}
+.h-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.h-card:hover img{transform:scale(1.05);}
+.h-card.tall{grid-row:span 2;}
+.h-card .tag{
+  position:absolute;bottom:10px;left:10px;
+  background:rgba(255,255,255,0.93);backdrop-filter:blur(6px);
+  font-size:.7rem;font-weight:700;color:var(--blue);
+  padding:.28rem .75rem;border-radius:50px;
+}
+
+/* ─── HOW IT WORKS ─── */
+#comment-ca-marche{
+  padding:6rem 5vw;
+  background:var(--dark);
+  position:relative;overflow:hidden;
+}
+#comment-ca-marche::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231a3fa8' fill-opacity='0.05'%3E%3Cpath d='M0 0h40v40H0zm40 40h40v40H40z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.section-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;}
+.section-title-w{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:900;color:white;line-height:1.15;
+}
+.section-title-w .acc{color:var(--gold);}
+.section-sub-w{color:#94a3b8;font-size:.95rem;margin-top:.8rem;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.65;}
+
+.steps-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1.5rem;margin-top:3.5rem;position:relative;
+}
+.steps-grid::before{
+  content:'';position:absolute;top:40px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(26,63,168,0.4),rgba(220,38,38,0.4),transparent);
+}
+.step-card{
+  background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius-lg);padding:2rem 1.5rem;
+  text-align:center;position:relative;
+  transition:transform .25s,border-color .25s,background .25s;
+}
+.step-card:hover{transform:translateY(-6px);border-color:rgba(26,63,168,0.5);background:rgba(26,63,168,0.08);}
+.step-num{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;
+  margin:0 auto 1.2rem;
+}
+.step-num.blue{background:linear-gradient(135deg,var(--blue),#2563eb);color:white;box-shadow:0 4px 16px rgba(26,63,168,0.4);}
+.step-num.red{background:linear-gradient(135deg,var(--red),#ef4444);color:white;box-shadow:0 4px 16px rgba(220,38,38,0.4);}
+.step-num.gold{background:linear-gradient(135deg,var(--gold),#fbbf24);color:white;box-shadow:0 4px 16px rgba(245,158,11,0.4);}
+.step-num.green{background:linear-gradient(135deg,var(--green),#22c55e);color:white;box-shadow:0 4px 16px rgba(22,163,74,0.4);}
+.step-card h3{color:white;font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+.step-card p{color:#94a3b8;font-size:.83rem;line-height:1.6;}
+.step-icon{font-size:1.8rem;margin-bottom:.8rem;}
+
+/* ─── ORDER FORM ─── */
+#commander{
+  padding:6rem 5vw;
+  background:linear-gradient(150deg,#f0f4ff 0%,#fff7ed 100%);
+  position:relative;
+}
+.order-container{
+  max-width:760px;margin:0 auto;
+  background:white;border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);overflow:hidden;
+  border:1.5px solid rgba(26,63,168,0.1);
+}
+.order-header{
+  background:linear-gradient(135deg,var(--blue),#2563eb);
+  padding:2rem 2.5rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.order-header .oh-icon{font-size:2.2rem;}
+.order-header h2{font-family:'Playfair Display',serif;color:white;font-size:1.6rem;}
+.order-header p{color:rgba(255,255,255,0.8);font-size:.85rem;margin-top:.2rem;}
+.order-body{padding:2.5rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+.form-row.full{grid-template-columns:1fr;}
+.form-group{display:flex;flex-direction:column;gap:.4rem;}
+.form-group label{font-size:.8rem;font-weight:700;color:var(--mid);letter-spacing:.03em;text-transform:uppercase;}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  padding:.75rem 1rem;border-radius:10px;
+  border:1.5px solid #e2e8f0;font-family:'Outfit',sans-serif;
+  font-size:.9rem;color:var(--dark);background:var(--light);
+  transition:border-color .2s,box-shadow .2s;outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(26,63,168,0.1);
+  background:white;
+}
+.form-group textarea{resize:vertical;min-height:80px;}
+.services-checkboxes{
+  display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.2rem;
+}
+.service-check{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.8rem 1rem;border-radius:10px;
+  border:1.5px solid #e2e8f0;cursor:pointer;
+  transition:all .2s;background:var(--light);
+}
+.service-check:hover{border-color:var(--blue);background:var(--blue-light);}
+.service-check input[type=checkbox]{accent-color:var(--blue);width:16px;height:16px;cursor:pointer;}
+.service-check span{font-size:.85rem;font-weight:600;color:var(--mid);}
+.service-check .sc-icon{font-size:1.1rem;}
+
+.payment-options{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.pay-opt{
+  flex:1;min-width:110px;padding:.75rem 1rem;border-radius:10px;
+  border:2px solid #e2e8f0;cursor:pointer;text-align:center;
+  transition:all .2s;background:var(--light);
+}
+.pay-opt:hover{border-color:var(--blue);}
+.pay-opt.selected{border-color:var(--blue);background:var(--blue-light);}
+.pay-opt .po-icon{font-size:1.4rem;display:block;margin-bottom:.3rem;}
+.pay-opt .po-label{font-size:.75rem;font-weight:700;color:var(--mid);}
+
+.submit-order{
+  width:100%;padding:1.1rem;border-radius:50px;border:none;
+  background:var(--wa);color:white;font-family:'Outfit',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:.7rem;
+  box-shadow:0 6px 20px rgba(37,211,102,0.4);
+  transition:transform .2s,box-shadow .2s;
+}
+.submit-order:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,0.5);}
+.submit-order svg{width:22px;height:22px;fill:white;}
+.wa-note{
+  text-align:center;margin-top:1rem;font-size:.8rem;color:var(--gray);
+  display:flex;align-items:center;justify-content:center;gap:.4rem;
+}
+.wa-number{
+  font-weight:700;color:var(--green);font-size:.95rem;
+  display:flex;align-items:center;gap:.35rem;
+}
+
+/* ─── SERVICES ─── */
+#services{padding:6rem 5vw;background:var(--white);}
+.section-title-d{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:900;color:var(--dark);line-height:1.15;
+}
+.section-title-d .acc-b{color:var(--blue);}
+.section-title-d .acc-r{color:var(--red);}
+.section-sub-d{color:var(--gray);font-size:.95rem;margin-top:.7rem;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.65;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;margin-top:3rem;}
+.svc-card{
+  background:var(--white);border-radius:var(--radius-lg);
+  padding:1.8rem 1.5rem;border:1.5px solid rgba(26,63,168,0.1);
+  box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+  position:relative;overflow:hidden;
+}
+.svc-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--blue),var(--red));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(26,63,168,0.25);}
+.svc-card:hover::after{transform:scaleX(1);}
+.svc-icon-wrap{
+  width:54px;height:54px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1.1rem;
+}
+.svc-card h3{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.45rem;}
+.svc-card p{font-size:.83rem;color:var(--gray);line-height:1.6;}
+
+/* ─── GALLERY + TEAM ─── */
+#galerie{padding:6rem 5vw;background:var(--light);}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:260px 220px;
+  gap:14px;margin-top:3rem;
+}
+.g-card{border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:var(--shadow-lg);}
+.g-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.g-card:hover img{transform:scale(1.08);}
+.g-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(15,23,42,.7) 0%,transparent 55%);
+  opacity:0;transition:opacity .3s;
+  display:flex;align-items:flex-end;padding:1.1rem;
+}
+.g-card:hover .g-overlay{opacity:1;}
+.g-overlay span{color:white;font-size:.82rem;font-weight:700;}
+.g-card.wide{grid-column:span 2;}
+
+/* ─── CONTACT ─── */
+#contact{
+  padding:6rem 5vw;
+  background:linear-gradient(150deg,var(--dark) 0%,#1e293b 100%);
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;top:-200px;right:-150px;
+  width:550px;height:550px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,63,168,0.12) 0%,transparent 70%);
+}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;}
+.contact-left .section-title-w{font-family:'Playfair Display',serif;}
+.contact-items{margin-top:2rem;display:flex;flex-direction:column;gap:1rem;}
+.c-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:.9rem 1.3rem;border-radius:14px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+  color:white;text-decoration:none;transition:all .2s;
+}
+.c-item:hover{background:rgba(26,63,168,0.2);border-color:rgba(26,63,168,0.5);}
+.c-item .ci{
+  width:42px;height:42px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.c-item small{display:block;font-size:.7rem;color:#64748b;font-weight:600;}
+.c-item strong{font-size:.88rem;}
+
+.contact-right{
+  background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-lg);padding:2.5rem;text-align:center;
+}
+.contact-right h3{
+  font-family:'Playfair Display',serif;color:white;font-size:1.4rem;margin-bottom:.5rem;
+}
+.contact-right p{color:#94a3b8;font-size:.87rem;line-height:1.6;margin-bottom:1.5rem;}
+.wa-big-btn {
+  display:flex;align-items:center;justify-content:center;gap:.8rem;
+  width:100%;background:var(--wa);color:white;
+  text-decoration:none;padding:1.15rem;
+  border-radius:50px;font-size:1rem;font-weight:700;
+  box-shadow:0 8px 28px rgba(37,211,102,0.4);
+  transition:transform .2s,box-shadow .2s;
+}
+.wa-big-btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(37,211,102,0.5);}
+.wa-big-btn svg{width:24px;height:24px;fill:white;}
+.wa-display{
+  margin-top:1.5rem;padding:1rem;border-radius:12px;
+  background:rgba(37,211,102,0.1);border:1.5px solid rgba(37,211,102,0.3);
+}
+.wa-display p{color:#86efac;font-size:.78rem;margin-bottom:.3rem;}
+.wa-display .number{color:white;font-size:1.3rem;font-weight:700;letter-spacing:.05em;}
+
+/* ─── CTA ─── */
+.cta-banner{
+  padding:5rem 5vw;text-align:center;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--red) 100%);
+  position:relative;overflow:hidden;
+}
+.cta-banner::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.cta-banner h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,4vw,2.5rem);color:white;font-weight:900;
+  margin-bottom:1rem;position:relative;
+}
+.cta-banner p{color:rgba(255,255,255,0.85);font-size:1rem;margin-bottom:2rem;position:relative;}
+.btn-white{
+  background:white;color:var(--blue);text-decoration:none;
+  padding:1rem 2.5rem;border-radius:50px;font-weight:700;font-size:.97rem;
+  box-shadow:0 8px 28px rgba(0,0,0,.2);
+  transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:.5rem;position:relative;
+}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.3);}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--dark);padding:2rem 5vw;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+footer .f-logo img{height:42px;}
+footer p{color:#475569;font-size:.8rem;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  #accueil{grid-template-columns:1fr;padding-top:7.5rem;}
+  .hero-img-grid{display:none;}
+  .contact-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .g-card.wide{grid-column:span 2;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .nav-links{display:none;}
+  .hamburger{display:block;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .g-card.wide{grid-column:span 1;}
+  .services-checkboxes{grid-template-columns:1fr;}
+  .payment-options{flex-direction:column;}
+  footer{flex-direction:column;text-align:center;}
+}
+
+/* ─── FADE IN ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.hero-text>*{animation:fadeUp .7s ease both;}
+.hero-text>*:nth-child(1){animation-delay:.1s;}
+.hero-text>*:nth-child(2){animation-delay:.2s;}
+.hero-text>*:nth-child(3){animation-delay:.3s;}
+.hero-text>*:nth-child(4){animation-delay:.4s;}
+.hero-text>*:nth-child(5){animation-delay:.5s;}
+
+/* toast */
+.toast{
+  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--green);color:white;padding:.9rem 2rem;border-radius:50px;
+  font-weight:700;font-size:.9rem;box-shadow:0 8px 28px rgba(0,0,0,.2);
+  opacity:0;transition:all .4s;z-index:999;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('fr')" id="btn-fr">🇫🇷 Français</button>
+  <button class="lang-btn" onclick="setLang('en')" id="btn-en">🇬🇧 English</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="/mnt/user-data/uploads/Logo_et_slogan_dynamique_de_SmartPressing__1_.png" alt="SmartPressing Logo">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
+    <li><a href="#comment-ca-marche" data-fr="Comment ça marche" data-en="How it works">Comment ça marche</a></li>
+    <li><a href="#services" data-fr="Services" data-en="Services">Services</a></li>
+    <li><a href="#galerie" data-fr="Galerie" data-en="Gallery">Galerie</a></li>
+    <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+  </ul>
+  <a href="#commander" class="nav-cta" data-fr="🛒 Commander" data-en="🛒 Order Now">🛒 Commander</a>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="accueil">
+  <div class="hero-text">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span data-fr="Pressing Professionnel · Yaoundé" data-en="Professional Laundry · Yaoundé">Pressing Professionnel · Yaoundé</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-fr="Vos vêtements" data-en="Your clothes,">Vos vêtements</span><br>
+      <span class="blue" data-fr="impeccables," data-en="impeccable,">impeccables,</span><br>
+      <span class="red" data-fr="livrés chez vous." data-en="delivered to you.">livrés chez vous.</span>
+    </h1>
+    <p class="hero-sub" data-fr="SmartPressing Yaoundé — service pressing moderne, rapide et fiable. Collecte et livraison à domicile à Messassi et partout à Yaoundé." data-en="SmartPressing Yaoundé — modern, fast and reliable laundry service. Home pickup and delivery in Messassi and across Yaoundé.">
+      SmartPressing Yaoundé — service pressing moderne, rapide et fiable. Collecte et livraison à domicile à Messassi et partout à Yaoundé.
+    </p>
+    <div class="hero-btns">
+      <a href="#commander" class="btn-primary" data-fr="📋 Passer une commande" data-en="📋 Place an order">📋 Passer une commande</a>
+      <a href="https://wa.me/237656502908" target="_blank" class="btn-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-fr="WhatsApp" data-en="WhatsApp">WhatsApp</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">24h</div><div class="label" data-fr="Délai express" data-en="Express turnaround">Délai express</div></div>
+      <div class="stat"><div class="num red-num">100%</div><div class="label" data-fr="Satisfaction garantie" data-en="Satisfaction guaranteed">Satisfaction garantie</div></div>
+      <div class="stat"><div class="num">🏠</div><div class="label" data-fr="Livraison à domicile" data-en="Home delivery">Livraison à domicile</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-grid">
+      <div class="h-card tall">
+        <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=400&h=460&fit=crop&q=80" alt="Repassage">
+        <div class="tag" data-fr="♨️ Repassage vapeur" data-en="♨️ Steam ironing">♨️ Repassage vapeur</div>
+      </div>
+      <div class="h-card">
+        <img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=320&h=200&fit=crop&q=80" alt="Machine">
+        <div class="tag" data-fr="🌀 Lavage" data-en="🌀 Washing">🌀 Lavage</div>
+      </div>
+      <div class="h-card">
+        <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=320&h=180&fit=crop&q=80" alt="Linge">
+        <div class="tag" data-fr="✨ Résultat" data-en="✨ Result">✨ Résultat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="comment-ca-marche">
+  <div style="text-align:center;position:relative;">
+    <div class="section-tag" data-fr="PROCESSUS SIMPLE" data-en="SIMPLE PROCESS">PROCESSUS SIMPLE</div>
+    <h2 class="section-title-w" data-fr="Comment ça <span class='acc'>fonctionne ?</span>" data-en="How does it <span class='acc'>work?</span>">Comment ça <span class="acc">fonctionne ?</span></h2>
+    <p class="section-sub-w" data-fr="En 4 étapes simples, vos vêtements sont collectés, nettoyés et livrés chez vous." data-en="In 4 simple steps, your clothes are picked up, cleaned and delivered to you.">En 4 étapes simples, vos vêtements sont collectés, nettoyés et livrés chez vous.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-icon">📝</div>
+      <div class="step-num blue">1</div>
+      <h3 data-fr="Inscription & Commande" data-en="Register & Order">Inscription & Commande</h3>
+      <p data-fr="Remplissez le formulaire ci-dessous avec votre nom, choisissez vos services, l'heure de collecte et le mode de paiement." data-en="Fill in the form below with your name, choose your services, pickup time and payment method.">Remplissez le formulaire avec votre nom, choisissez vos services, l'heure de collecte et le mode de paiement.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">🏍️</div>
+      <div class="step-num red">2</div>
+      <h3 data-fr="Collecte à domicile" data-en="Home Pickup">Collecte à domicile</h3>
+      <p data-fr="Notre livreur vient récupérer vos habits directement chez vous à l'heure convenue. Zéro déplacement pour vous." data-en="Our rider picks up your clothes directly from your home at the agreed time. No travel needed.">Notre livreur vient récupérer vos habits directement chez vous à l'heure convenue.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">🧺</div>
+      <div class="step-num gold">3</div>
+      <h3 data-fr="Traitement Expert" data-en="Expert Treatment">Traitement Expert</h3>
+      <p data-fr="Lavage, nettoyage à sec ou repassage — vos vêtements sont traités avec soin par nos équipes professionnelles." data-en="Washing, dry cleaning or ironing — your clothes are carefully treated by our professional teams.">Lavage, nettoyage à sec ou repassage — traités avec soin par nos équipes.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">🚀</div>
+      <div class="step-num green">4</div>
+      <h3 data-fr="Livraison chez vous" data-en="Delivery to You">Livraison chez vous</h3>
+      <p data-fr="Vos vêtements propres, repassés et emballés sont livrés à votre porte — en moins de 24h pour le service express." data-en="Your clean, ironed and packaged clothes are delivered to your door — under 24h for express service.">Vos habits propres sont livrés à votre porte en moins de 24h pour le service express.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="commander">
+  <div style="text-align:center;margin-bottom:2.5rem;">
+    <div class="section-tag" style="color:var(--blue)" data-fr="PASSEZ VOTRE COMMANDE" data-en="PLACE YOUR ORDER">PASSEZ VOTRE COMMANDE</div>
+    <h2 class="section-title-d" data-fr="Formulaire de <span class='acc-b'>Commande</span>" data-en="<span class='acc-b'>Order</span> Form">Formulaire de <span class="acc-b">Commande</span></h2>
+    <p class="section-sub-d" data-fr="Remplissez le formulaire — votre commande arrivera directement sur notre WhatsApp." data-en="Fill in the form — your order will arrive directly on our WhatsApp.">Remplissez le formulaire — votre commande arrivera directement sur notre WhatsApp.</p>
+  </div>
+  <div class="order-container">
+    <div class="order-header">
+      <div class="oh-icon">🧺</div>
+      <div>
+        <h2 data-fr="Nouvelle Commande" data-en="New Order">Nouvelle Commande</h2>
+        <p data-fr="Envoyé automatiquement sur WhatsApp +237 656 502 908" data-en="Automatically sent to WhatsApp +237 656 502 908">Envoyé automatiquement sur WhatsApp +237 656 502 908</p>
+      </div>
+    </div>
+    <div class="order-body">
+      <!-- Name & Phone -->
+      <div class="form-row">
+        <div class="form-group">
+          <label data-fr="Votre Nom Complet *" data-en="Full Name *">Votre Nom Complet *</label>
+          <input type="text" id="f-name" placeholder="Ex: Jean-Baptiste Mbarga" required>
+        </div>
+        <div class="form-group">
+          <label data-fr="Numéro de Téléphone *" data-en="Phone Number *">Numéro de Téléphone *</label>
+          <input type="tel" id="f-phone" placeholder="Ex: 6XX XXX XXX">
+        </div>
+      </div>
+      <!-- Address & Date -->
+      <div class="form-row">
+        <div class="form-group">
+          <label data-fr="Quartier / Adresse *" data-en="Neighborhood / Address *">Quartier / Adresse *</label>
+          <input type="text" id="f-address" placeholder="Ex: Messassi, Bastos, Ngousso...">
+        </div>
+        <div class="form-group">
+          <label data-fr="Heure de Collecte *" data-en="Pickup Time *">Heure de Collecte *</label>
+          <input type="datetime-local" id="f-time">
+        </div>
+      </div>
+      <!-- Services -->
+      <div class="form-group" style="margin-bottom:.8rem;">
+        <label data-fr="Services Souhaités *" data-en="Desired Services *">Services Souhaités *</label>
+      </div>
+      <div class="services-checkboxes" id="services-checks">
+        <label class="service-check">
+          <input type="checkbox" value="Lavage" id="s1">
+          <span class="sc-icon">🫧</span>
+          <span data-fr="Lavage" data-en="Washing">Lavage</span>
+        </label>
+        <label class="service-check">
+          <input type="checkbox" value="Nettoyage à sec" id="s2">
+          <span class="sc-icon">🧪</span>
+          <span data-fr="Nettoyage à sec" data-en="Dry Cleaning">Nettoyage à sec</span>
+        </label>
+        <label class="service-check">
+          <input type="checkbox" value="Repassage" id="s3">
+          <span class="sc-icon">♨️</span>
+          <span data-fr="Repassage" data-en="Ironing">Repassage</span>
+        </label>
+        <label class="service-check">
+          <input type="checkbox" value="Collecte à domicile" id="s4">
+          <span class="sc-icon">🏠</span>
+          <span data-fr="Collecte à domicile" data-en="Home Pickup">Collecte à domicile</span>
+        </label>
+        <label class="service-check">
+          <input type="checkbox" value="Livraison" id="s5">
+          <span class="sc-icon">🚚</span>
+          <span data-fr="Livraison" data-en="Delivery">Livraison</span>
+        </label>
+        <label class="service-check">
+          <input type="checkbox" value="Pack Complet" id="s6">
+          <span class="sc-icon">⭐</span>
+          <span data-fr="Pack Complet" data-en="Full Package">Pack Complet</span>
+        </label>
+      </div>
+      <!-- Payment -->
+      <div class="form-group" style="margin-bottom:.8rem;">
+        <label data-fr="Mode de Paiement *" data-en="Payment Method *">Mode de Paiement *</label>
+      </div>
+      <div class="payment-options" id="pay-opts">
+        <div class="pay-opt" onclick="selectPay(this,'MTN Mobile Money')">
+          <span class="po-icon">📱</span>
+          <div class="po-label">MTN MoMo</div>
+        </div>
+        <div class="pay-opt" onclick="selectPay(this,'Orange Money')">
+          <span class="po-icon">🟠</span>
+          <div class="po-label">Orange Money</div>
+        </div>
+        <div class="pay-opt" onclick="selectPay(this,'Espèces / Cash')">
+          <span class="po-icon">💵</span>
+          <div class="po-label" data-fr="Espèces" data-en="Cash">Espèces</div>
+        </div>
+        <div class="pay-opt" onclick="selectPay(this,'Paiement à la livraison')">
+          <span class="po-icon">🤝</span>
+          <div class="po-label" data-fr="À la livraison" data-en="On delivery">À la livraison</div>
+        </div>
+      </div>
+      <input type="hidden" id="f-payment">
+      <!-- Note -->
+      <div class="form-row full" style="margin-bottom:1.5rem;">
+        <div class="form-group">
+          <label data-fr="Note / Instructions (optionnel)" data-en="Note / Instructions (optional)">Note / Instructions (optionnel)</label>
+          <textarea id="f-note" placeholder="Ex: Habits délicats, taches à traiter, instructions spéciales..."></textarea>
+        </div>
+      </div>
+      <!-- Submit -->
+      <button class="submit-order" onclick="sendOrder()">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-fr="Envoyer la commande sur WhatsApp" data-en="Send order via WhatsApp">Envoyer la commande sur WhatsApp</span>
+      </button>
+      <div class="wa-note">
+        <span>📲</span>
+        <span data-fr="Votre commande sera envoyée au" data-en="Your order will be sent to">Votre commande sera envoyée au</span>
+        <span class="wa-number">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#16a34a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          +237 656 502 908
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="text-align:center;">
+    <div class="section-tag" style="color:var(--blue)" data-fr="CE QUE NOUS OFFRONS" data-en="WHAT WE OFFER">CE QUE NOUS OFFRONS</div>
+    <h2 class="section-title-d">
+      <span data-fr="Nos" data-en="Our">Nos</span> <span class="acc-b" data-fr="Services" data-en="Services">Services</span>
+    </h2>
+    <p class="section-sub-d" data-fr="Du simple repassage au pack complet avec livraison — tout ce dont vos habits ont besoin." data-en="From simple ironing to the full package with delivery — everything your clothes need.">Du simple repassage au pack complet avec livraison — tout ce dont vos habits ont besoin.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon-wrap" style="background:#dbeafe;">🫧</div>
+      <h3 data-fr="Lavage" data-en="Washing">Lavage</h3>
+      <p data-fr="Lavage soigneux avec produits de qualité, respectueux des fibres et des couleurs." data-en="Careful washing with quality products, gentle on fibres and colours.">Lavage soigneux avec produits de qualité, respectueux des fibres et des couleurs.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-wrap" style="background:#dcfce7;">🧪</div>
+      <h3 data-fr="Nettoyage à sec" data-en="Dry Cleaning">Nettoyage à sec</h3>
+      <p data-fr="Traitement à sec pour costumes, robes et tissus délicats qui ne tolèrent pas l'eau." data-en="Dry treatment for suits, dresses and delicate fabrics that cannot be washed.">Traitement à sec pour costumes, robes et tissus délicats.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-wrap" style="background:#fef3c7;">♨️</div>
+      <h3 data-fr="Repassage" data-en="Ironing">Repassage</h3>
+      <p data-fr="Repassage vapeur impeccable pour des vêtements lisses et prêts à être portés." data-en="Impeccable steam ironing for smooth clothes ready to wear.">Repassage vapeur impeccable pour des vêtements lisses et prêts à porter.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-wrap" style="background:#ede9fe;">🏠</div>
+      <h3 data-fr="Collecte à domicile" data-en="Home Pickup">Collecte à domicile</h3>
+      <p data-fr="Nous venons chercher vos habits directement chez vous à l'heure qui vous convient." data-en="We come to collect your clothes directly from your home at a time that suits you.">Nous venons chercher vos habits directement chez vous.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-wrap" style="background:#fee2e2;">🚚</div>
+      <h3 data-fr="Livraison à domicile" data-en="Home Delivery">Livraison à domicile</h3>
+      <p data-fr="Vos habits propres et emballés livrés à votre porte dans les délais convenus." data-en="Your clean, packaged clothes delivered to your door within the agreed time.">Vos habits propres et emballés livrés à votre porte.</p>
+    </div>
+    <div class="svc-card" style="background:linear-gradient(135deg,var(--blue),#2563eb);border:none;">
+      <div class="svc-icon-wrap" style="background:rgba(255,255,255,0.2);">⭐</div>
+      <h3 style="color:white;" data-fr="Pack Complet" data-en="Full Package">Pack Complet</h3>
+      <p style="color:rgba(255,255,255,0.85);" data-fr="Collecte + Lavage + Repassage + Livraison. Le tout-en-un sans stress." data-en="Pickup + Washing + Ironing + Delivery. The all-in-one stress-free package.">Collecte + Lavage + Repassage + Livraison. Le tout-en-un.</p>
+      <a href="#commander" style="display:inline-block;background:white;color:var(--blue);font-size:.75rem;font-weight:700;padding:.32rem .85rem;border-radius:50px;text-decoration:none;margin-top:.8rem;" data-fr="Commander →" data-en="Order →">Commander →</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galerie">
+  <div style="text-align:center;">
+    <div class="section-tag" style="color:var(--blue)" data-fr="NOTRE ÉQUIPE & TRAVAIL" data-en="OUR TEAM & WORK">NOTRE ÉQUIPE & TRAVAIL</div>
+    <h2 class="section-title-d">
+      <span data-fr="La" data-en="The">La</span> <span class="acc-r" data-fr="Galerie" data-en="Gallery">Galerie</span>
+    </h2>
+    <p class="section-sub-d" data-fr="Notre équipe professionnelle à votre service — de la collecte à la livraison." data-en="Our professional team at your service — from pickup to delivery.">Notre équipe professionnelle à votre service — de la collecte à la livraison.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-card wide" style="height:280px;">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&h=280&fit=crop&q=80" alt="Machine lavage">
+      <div class="g-overlay"><span data-fr="🌀 Machines professionnelles" data-en="🌀 Professional machines">🌀 Machines professionnelles</span></div>
+    </div>
+    <div class="g-card" style="height:280px;">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=360&h=280&fit=crop&q=80&crop=faces" alt="Livreur moto">
+      <div class="g-overlay"><span data-fr="🏍️ Livraison rapide" data-en="🏍️ Fast delivery">🏍️ Livraison rapide</span></div>
+    </div>
+    <div class="g-card" style="height:220px;">
+      <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=360&h=220&fit=crop&q=80" alt="Repassage">
+      <div class="g-overlay"><span data-fr="♨️ Repassage expert" data-en="♨️ Expert ironing">♨️ Repassage expert</span></div>
+    </div>
+    <div class="g-card" style="height:220px;">
+      <img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=360&h=220&fit=crop&q=80" alt="Vêtements propres">
+      <div class="g-overlay"><span data-fr="✨ Résultats impeccables" data-en="✨ Impeccable results">✨ Résultats impeccables</span></div>
+    </div>
+    <div class="g-card" style="height:220px;">
+      <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=360&h=220&fit=crop&q=80" alt="Livraison">
+      <div class="g-overlay"><span data-fr="📦 Emballage soigné" data-en="📦 Careful packaging">📦 Emballage soigné</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="section-tag" data-fr="NOUS TROUVER" data-en="FIND US">NOUS TROUVER</div>
+      <h2 class="section-title-w">
+        <span data-fr="Contactez-nous" data-en="Contact us">Contactez-nous</span><br>
+        <span class="acc" data-fr="facilement" data-en="easily">facilement</span>
+      </h2>
+      <p style="color:#94a3b8;font-size:.92rem;margin-top:.8rem;line-height:1.65;" data-fr="Disponible 7j/7 via WhatsApp pour vos commandes et questions." data-en="Available 7 days/7 via WhatsApp for your orders and questions.">Disponible 7j/7 via WhatsApp pour vos commandes et questions.</p>
+      <div class="contact-items">
+        <a href="https://wa.me/237656502908" target="_blank" class="c-item">
+          <div class="ci" style="background:#25d366;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div><small>WhatsApp</small><strong>+237 656 502 908</strong></div>
+        </a>
+        <div class="c-item">
+          <div class="ci" style="background:#ef4444;">📍</div>
+          <div>
+            <small data-fr="Adresse" data-en="Address">Adresse</small>
+            <strong>Messassi, ancien orphelinat, Yaoundé</strong>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="ci" style="background:var(--gold);">⏱️</div>
+          <div>
+            <small data-fr="Horaires" data-en="Hours">Horaires</small>
+            <strong data-fr="Lun – Sam : 7h00 – 20h00" data-en="Mon – Sat: 7am – 8pm">Lun – Sam : 7h00 – 20h00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div style="font-size:2.5rem;margin-bottom:.5rem;">📲</div>
+      <h3 data-fr="Commander via WhatsApp" data-en="Order via WhatsApp">Commander via WhatsApp</h3>
+      <p data-fr="Cliquez ci-dessous pour nous contacter directement. Nous répondons en moins de 15 minutes." data-en="Click below to contact us directly. We respond in under 15 minutes.">Cliquez ci-dessous pour nous contacter. Nous répondons en moins de 15 minutes.</p>
+      <a href="https://wa.me/237656502908" target="_blank" class="wa-big-btn">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-fr="Envoyer un message WhatsApp" data-en="Send a WhatsApp message">Envoyer un message WhatsApp</span>
+      </a>
+      <div class="wa-display">
+        <p data-fr="📞 Notre numéro WhatsApp" data-en="📞 Our WhatsApp number">📞 Notre numéro WhatsApp</p>
+        <div class="number">+237 656 502 908</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2 data-fr="Contactez-nous maintenant pour un<br>service rapide et fiable." data-en="Contact us now for<br>fast and reliable service.">Contactez-nous maintenant pour un<br>service rapide et fiable.</h2>
+  <p data-fr="Votre linge impeccable, sans stress — SmartPressing Yaoundé." data-en="Your impeccable laundry, stress-free — SmartPressing Yaoundé.">Votre linge impeccable, sans stress — SmartPressing Yaoundé.</p>
+  <a href="https://wa.me/237656502908" target="_blank" class="btn-white">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#1a3fa8"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span data-fr="Nous contacter maintenant" data-en="Contact us now">Nous contacter maintenant</span>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">
+    <img src="/mnt/user-data/uploads/Logo_et_slogan_dynamique_de_SmartPressing__1_.png" alt="SmartPressing">
+  </div>
+  <p data-fr="© 2025 SmartPressing Yaoundé · Messassi, Cameroun" data-en="© 2025 SmartPressing Yaoundé · Messassi, Cameroon">© 2025 SmartPressing Yaoundé · Messassi, Cameroun</p>
+  <p style="color:#334155;" data-fr="Fait avec ❤️ pour vous servir" data-en="Made with ❤️ to serve you">Fait avec ❤️ pour vous servir</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── LANG SYSTEM ──
+let currentLang = 'fr';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (!val) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      // don't overwrite user input
+    } else if (el.innerHTML !== undefined && val.includes('<')) {
+      el.innerHTML = val;
+    } else {
+      el.textContent = val;
+    }
+  });
+}
+
+// ── NAV MOBILE ──
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  const isOpen = links.style.display === 'flex';
+  if (isOpen) {
+    links.style.display = 'none';
+  } else {
+    Object.assign(links.style, {
+      display:'flex', flexDirection:'column',
+      position:'fixed', top:'90px', left:'0', right:'0',
+      background:'white', padding:'1.5rem 5vw',
+      boxShadow:'0 8px 24px rgba(0,0,0,.1)', gap:'1.2rem', zIndex:'149'
+    });
+  }
+}
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => { document.querySelector('.nav-links').style.display = 'none'; });
+});
+
+// ── PAYMENT SELECT ──
+function selectPay(el, val) {
+  document.querySelectorAll('.pay-opt').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('f-payment').value = val;
+}
+
+// ── FORM SUBMIT → WHATSAPP ──
+function sendOrder() {
+  const name    = document.getElementById('f-name').value.trim();
+  const phone   = document.getElementById('f-phone').value.trim();
+  const address = document.getElementById('f-address').value.trim();
+  const time    = document.getElementById('f-time').value;
+  const payment = document.getElementById('f-payment').value;
+  const note    = document.getElementById('f-note').value.trim();
+
+  if (!name) { showToast(currentLang === 'fr' ? '⚠️ Veuillez entrer votre nom.' : '⚠️ Please enter your name.'); return; }
+
+  const services = [];
+  document.querySelectorAll('#services-checks input[type=checkbox]:checked').forEach(cb => {
+    services.push(cb.value);
+  });
+  if (!services.length) { showToast(currentLang === 'fr' ? '⚠️ Choisissez au moins un service.' : '⚠️ Choose at least one service.'); return; }
+
+  let dt = '';
+  if (time) {
+    const d = new Date(time);
+    dt = d.toLocaleDateString('fr-FR', {weekday:'short',day:'2-digit',month:'short'}) + ' à ' + d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  }
+
+  const lines = currentLang === 'fr' ? [
+    '🧺 *NOUVELLE COMMANDE — SmartPressing Yaoundé*',
+    '━━━━━━━━━━━━━━━━━━━━━',
+    `👤 *Nom :* ${name}`,
+    phone ? `📱 *Téléphone :* ${phone}` : '',
+    address ? `📍 *Adresse :* ${address}` : '',
+    dt ? `⏰ *Collecte :* ${dt}` : '',
+    `🛎️ *Services :* ${services.join(', ')}`,
+    payment ? `💳 *Paiement :* ${payment}` : '',
+    note ? `📝 *Note :* ${note}` : '',
+    '━━━━━━━━━━━━━━━━━━━━━',
+    '✅ Commande reçue via SmartPressing.com'
+  ] : [
+    '🧺 *NEW ORDER — SmartPressing Yaoundé*',
+    '━━━━━━━━━━━━━━━━━━━━━',
+    `👤 *Name:* ${name}`,
+    phone ? `📱 *Phone:* ${phone}` : '',
+    address ? `📍 *Address:* ${address}` : '',
+    dt ? `⏰ *Pickup:* ${dt}` : '',
+    `🛎️ *Services:* ${services.join(', ')}`,
+    payment ? `💳 *Payment:* ${payment}` : '',
+    note ? `📝 *Note:* ${note}` : '',
+    '━━━━━━━━━━━━━━━━━━━━━',
+    '✅ Order received via SmartPressing.com'
+  ];
+
+  const msg = encodeURIComponent(lines.filter(Boolean).join('\n'));
+  window.open(`https://wa.me/237656502908?text=${msg}`, '_blank');
+  showToast(currentLang === 'fr' ? '✅ Commande envoyée sur WhatsApp !' : '✅ Order sent via WhatsApp!');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.svc-card,.step-card,.g-card,.c-item,.order-container').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(22px)';
+  el.style.transition = 'opacity .6s ease, transform .6s ease';
+  obs.observe(el);
+});
+
+// Set default datetime
+const now = new Date();
+now.setHours(now.getHours() + 2);
+document.getElementById('f-time').value = now.toISOString().slice(0,16);
+</script>
+</body>
+</html>
